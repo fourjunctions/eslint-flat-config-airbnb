@@ -1,6 +1,6 @@
 module.exports = {
   languageOptions: {
-    ecmaVersion: 6,
+    ecmaVersion: 'latest',
     sourceType: 'module',
     parserOptions: {
       ecmaFeatures: {
