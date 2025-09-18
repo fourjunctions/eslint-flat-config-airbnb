@@ -1,4 +1,4 @@
-# eslint-config-airbnb-flat
+# eslint-flat-config-airbnb
 
 A mostly reasonable approach to JavaScript and React using Airbnb's ESLint config, updated for ESLint 9+
 
@@ -13,11 +13,11 @@ This fork of the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javas
 To use this updated guide in your project:
 
 ```
-npm install --save-dev eslint-config-airbnb-flat
+npm install --save-dev eslint-flat-config-airbnb
 ```
 We export multiple ESLint configurations for your usage. Extend it in your eslint.config.mjs (or *.js, *.cjs, *.ts, *.mts, *cts).
 
-### eslint-config-airbnb-flat
+### eslint-flat-config-airbnb
 
 Out default export contains all of our ESLint and React rules. It requires `eslint`.
 
