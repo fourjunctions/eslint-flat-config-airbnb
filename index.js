@@ -1,5 +1,11 @@
-const base = require('./base');
+import baseConfig from './base/index.js';
+import reactConfig from './react/index.js';
 
-module.exports = {
-    base,
+export default [
+    ...baseConfig,
+    ...reactConfig,
+];
+export {
+    baseConfig as base,
+    reactConfig as react,
 };

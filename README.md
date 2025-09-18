@@ -1,6 +1,6 @@
-# eslint-flat-config-airbnb
+# eslint-config-airbnb-flat
 
-A mostly reasonable approach to JavaScript, updated for ESLint 9+.
+A mostly reasonable approach to JavaScript and React using Airbnb's ESLint config, updated for ESLint 9+
 
 This fork of the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript) updates the rules and configurations to support ESLint 9.0+ while maintaining the core principles of clean, consistent, and modern JavaScript code.
 
@@ -13,17 +13,20 @@ This fork of the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javas
 To use this updated guide in your project:
 
 ```
-npm install --save-dev eslint-flat-config-airbnb
+npm install --save-dev eslint-config-airbnb-flat
 ```
+We export multiple ESLint configurations for your usage. Extend it in your eslint.config.mjs (or *.js, *.cjs, *.ts, *.mts, *cts).
 
-Extend it in your eslint.config.mjs:
+### eslint-config-airbnb-flat
+
+Out default export contains all of our ESLint and React rules. It requires `eslint`.
 
 ```
+// eslint.config.mjs
 import globals from 'globals';
-import pluginJs from '@eslint/js';
 import tseslint from 'typescript-eslint';
-import importPlugin from 'eslint-plugin-import';
 import airbnb from 'eslint-flat-config-airbnb';
+import stylistic from '@stylistic/eslint-plugin';
 
 export default [
     {
@@ -32,16 +35,15 @@ export default [
     {
         files: ['src/**/*.{js,mjs,cjs,ts}'],
     },
+    ...tseslint.configs.recommended,
+    ...airbnb,
     {
         languageOptions: {
             globals: globals.node,
         },
-    },
-    pluginJs.configs.recommended,
-    ...tseslint.configs.recommended,
-    importPlugin.flatConfigs.recommended,
-    ...airbnb.base,
-    {
+        plugins: {
+            '@stylistic': stylistic,
+        },
         settings: {
             'import/resolver': {
                 node: {
@@ -52,20 +54,76 @@ export default [
     },
     {
         rules: {
-            semi: ['error', 'always'],
             'no-underscore-dangle': ['error', { allow: ['_id', '__dirname', '__type'] }],
-            indent: ['error', 4],
-            'template-curly-spacing': ['error', 'always'],
-            'object-curly-spacing': ['error', 'always'],
-            'computed-property-spacing': ['error', 'always'],
-            'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 0, maxBOF: 0 }],
-            quotes: ['error', 'single', 'avoid-escape'],
+            '@stylistic/template-curly-spacing': ['error', 'always'],
+            '@stylistic/object-curly-spacing': ['error', 'always'],
+            '@stylistic/computed-property-spacing': ['error', 'always'],
             'no-use-before-define': ['error', { functions: false }],
             'prefer-const': 1,
-            'max-len': ['error', { code: 200 }],
             complexity: ['error', { max: 15 }],
-            'key-spacing': ['error', { beforeColon: false, afterColon: true }],
         },
+    },
+];
+```
+
+### base
+
+Our `base` export contains all ESLint rules, including ECMAScript6+.
+`base` also exports these configs - `bestPractices`, `errors`, `es6`, `node`, `strict`, `style`, `imports` which are javasScript objects.
+
+```
+// eslint.config.mjs
+import globals from 'globals';
+import { base } from 'eslint-flat-config-airbnb';
+import stylistic from '@stylistic/eslint-plugin';
+
+export default [
+    {
+        ignores: ['node_modules', 'build', 'dist'],
+    },
+    ...base,
+    {
+        languageOptions: {
+            globals: globals.node,
+        },
+        plugins: {
+            '@stylistic': stylistic,
+        },
+        rules: {
+            'no-underscore-dangle': ['error', { allow: ['_id', '__dirname', '__type'] }],
+            '@stylistic/template-curly-spacing': ['error', 'always'],
+        }
+    },
+];
+```
+
+### react
+
+Our `react` export contains all React rules.
+`react` also exports these configs - `reactA11y`, `reactHooks`, `reactCore` which are javasScript objects.
+
+```
+// eslint.config.mjs
+import globals from 'globals';
+import { react } from 'eslint-flat-config-airbnb';
+import stylistic from '@stylistic/eslint-plugin';
+
+export default [
+    {
+        ignores: ['node_modules', 'build', 'dist'],
+    },
+    ...react,
+    {
+        languageOptions: {
+            globals: globals.node,
+        },
+        plugins: {
+            '@stylistic': stylistic,
+        },
+        rules: {
+            'no-underscore-dangle': ['error', { allow: ['_id', '__dirname', '__type'] }],
+            '@stylistic/template-curly-spacing': ['error', 'always'],
+        }
     },
 ];
 ```
