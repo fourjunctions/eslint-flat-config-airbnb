@@ -1,6 +1,6 @@
 {
   "name": "eslint-flat-config-airbnb",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "description": "A mostly reasonable approach to JavaScript and React using Airbnb's ESLint config, updated for ESLint 9+",
   "type": "module",
   "main": "index.js",
