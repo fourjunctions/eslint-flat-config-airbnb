@@ -34,5 +34,5 @@ const baseConfig = [
 
 export default baseConfig;
 export {
-    bestPractices, errors, es6, node, strict, style, imports,
+    bestPractices, errors, es6, node, strict, style, imports, variables,
 };

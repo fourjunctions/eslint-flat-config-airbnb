@@ -2237,4 +2237,5 @@ import node from './node.js';
 import strict from './strict.js';
 import style from './style.js';
 import imports from './imports.js';
-export { bestPractices, errors, es6, node, strict, style, imports };
+import variables from './variables.js';
+export { bestPractices, errors, es6, node, strict, style, imports, variables };
