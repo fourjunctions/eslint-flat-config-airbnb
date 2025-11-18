@@ -315,6 +315,14 @@ export default [
     variables,
     {
         languageOptions: {
+            parserOptions: { // set correct parser 
+                ecmaVersion: 'latest',
+                sourceType: 'module',
+            },
+        },
+    },
+    {
+        languageOptions: {
             globals: globals.node,
         },
         plugins: { // re-import plugins separately
