@@ -1108,6 +1108,9 @@ declare const reactConfig: ({
             CSSFontFaceRule: false;
             CSSFontFeatureValuesRule: false;
             CSSFontPaletteValuesRule: false;
+            CSSFunctionDeclarations: false;
+            CSSFunctionDescriptors: false;
+            CSSFunctionRule: false;
             CSSGroupingRule: false;
             CSSImageValue: false;
             CSSImportRule: false;
@@ -1844,6 +1847,11 @@ declare const reactConfig: ({
             SnapEvent: false;
             SourceBuffer: false;
             SourceBufferList: false;
+            SpeechGrammar: false;
+            SpeechGrammarList: false;
+            SpeechRecognition: false;
+            SpeechRecognitionErrorEvent: false;
+            SpeechRecognitionEvent: false;
             speechSynthesis: false;
             SpeechSynthesis: false;
             SpeechSynthesisErrorEvent: false;

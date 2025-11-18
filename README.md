@@ -69,7 +69,7 @@ export default [
 ### base
 
 Our `base` export contains all ESLint rules, including ECMAScript6+.
-`base` also exports these configs - `bestPractices`, `errors`, `es6`, `node`, `strict`, `style`, `imports` which are javasScript objects.
+`base` also exports these configs - `bestPractices`, `errors`, `es6`, `node`, `strict`, `style`, `imports`, `variables` which are javasScript objects.
 
 ```
 // eslint.config.mjs
@@ -244,5 +244,87 @@ export default [
 **Q2:** Getting warning: ```Warning: React version was set to "detect" in eslint-plugin-react settings, but the "react" package is not installed. Assuming latest React version for linting.```<br>
 **Ans:** If you are not using react package in your project, you can use ```base``` rules instead as described in [above](#base) section.
 
-**Q3:** Getting error: ```ReferenceError: stylistic is not defined``` or for any other eslint plugin instead.<br>
+**Q3:** Getting error: ```ReferenceError: stylistic is not defined``` or for any other eslint plugin instead of ```stylistic```.<br>
 **Ans:** It is likely because there are some rule(s) defined in ```rules``` object in ```eslint.config.mjs``` and its corresponding package is not imported separately in the file even though it is installed with ```eslint-flat-config-airbnb``` package.
+
+**Q4:** Getting error: ```ConfigError: Config (unnamed): Key "plugins": Cannot redefine plugin "import".``` or for any other eslint plugin instead of ```import```.<br>
+**Ans:** Flat config doesn't support multiple declaration of ```plugins``` keyword. If there are mutiple packages which are importing with ```plugins``` keyword, remove them until atmost one declaration is present in config namespace.
+
+```
+// eslint.config.mjs
+import globals from 'globals';
+import { base } from 'eslint-flat-config-airbnb';
+import stylistic from '@stylistic/eslint-plugin';
+import importPlugin from 'eslint-plugin-import';
+
+// eslint-disable-next-line no-unused-vars
+const { plugins, ...importConfigWithoutPlugin } = importPlugin.flatConfigs.recommended;
+
+export default [
+    {
+        ignores: ['node_modules', 'build', 'dist'],
+    },
+    ...base,
+    importConfigWithoutPlugin,
+    {
+        languageOptions: {
+            globals: globals.node,
+        },
+        plugins: {
+            '@stylistic': stylistic,
+        },
+        rules: {
+            'no-underscore-dangle': ['error', { allow: ['_id', '__dirname', '__type'] }],
+            '@stylistic/template-curly-spacing': ['error', 'always'],
+        }
+    },
+];
+```
+
+**OR**
+
+```
+// eslint.config.mjs
+/* eslint-disable no-unused-vars */
+import globals from 'globals';
+import { bestPractices, errors, es6, node, strict, style, imports, variables } from 'eslint-flat-config-airbnb/base';
+import stylistic from '@stylistic/eslint-plugin';
+import importPlugin from 'eslint-plugin-import';
+import nodePlugin from 'eslint-plugin-n';
+
+const { plugins, ...importConfigWithoutPlugin } = importPlugin.flatConfigs.recommended;
+const { plugins: bestPracticesPlugins, ...bestPracticesConfigWithoutPlugin } = bestPractices;
+const { plugins: errorsPlugins, ...errorsConfigWithoutPlugin } = errors;
+const { plugins: es6Plugins, ...es6ConfigWithoutPlugin } = es6;
+const { plugins: nodePlugins, ...nodeConfigWithoutPlugin } = node;
+const { plugins: stylePlugins, ...styleConfigWithoutPlugin } = style;
+const { plugins: importsPlugins, ...importsConfigWithoutPlugin } = imports;
+
+export default [
+    {
+        ignores: ['node_modules', 'build', 'dist'],
+    },
+    importConfigWithoutPlugin,
+    bestPracticesConfigWithoutPlugin,
+    errorsConfigWithoutPlugin,
+    es6ConfigWithoutPlugin,
+    nodeConfigWithoutPlugin,
+    styleConfigWithoutPlugin,
+    importsConfigWithoutPlugin,
+    strict,
+    variables,
+    {
+        languageOptions: {
+            globals: globals.node,
+        },
+        plugins: { // re-import plugins separately
+            '@stylistic': stylistic, // for bestPracticesConfigWithoutPlugin, errorsConfigWithoutPlugin, es6ConfigWithoutPlugin, styleConfigWithoutPlugin
+            import: importPlugin, // for importConfigWithoutPlugin, importsConfigWithoutPlugin
+            n: nodePlugin, // nodeConfigWithoutPlugin
+        },
+        rules: {
+            'no-underscore-dangle': ['error', { allow: ['_id', '__dirname', '__type'] }],
+        }
+    },
+];
+```

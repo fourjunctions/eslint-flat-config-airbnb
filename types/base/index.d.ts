@@ -969,6 +969,32 @@ declare const baseConfig: ({
         '@stylistic/wrap-regex': string;
     };
 } | {
+    rules: {
+        'init-declarations': string;
+        'no-catch-shadow': string;
+        'no-delete-var': string;
+        'no-label-var': string;
+        'no-restricted-globals': (string | {
+            name: string;
+            message: string;
+        })[];
+        'no-shadow': string;
+        'no-shadow-restricted-names': string;
+        'no-undef': string;
+        'no-undef-init': string;
+        'no-undefined': string;
+        'no-unused-vars': (string | {
+            vars: string;
+            args: string;
+            ignoreRestSiblings: boolean;
+        })[];
+        'no-use-before-define': (string | {
+            functions: boolean;
+            classes: boolean;
+            variables: boolean;
+        })[];
+    };
+} | {
     languageOptions: {
         globals: {
             AggregateError: false;
@@ -1162,6 +1188,9 @@ declare const baseConfig: ({
             CSSFontFaceRule: false;
             CSSFontFeatureValuesRule: false;
             CSSFontPaletteValuesRule: false;
+            CSSFunctionDeclarations: false;
+            CSSFunctionDescriptors: false;
+            CSSFunctionRule: false;
             CSSGroupingRule: false;
             CSSImageValue: false;
             CSSImportRule: false;
@@ -1898,6 +1927,11 @@ declare const baseConfig: ({
             SnapEvent: false;
             SourceBuffer: false;
             SourceBufferList: false;
+            SpeechGrammar: false;
+            SpeechGrammarList: false;
+            SpeechRecognition: false;
+            SpeechRecognitionErrorEvent: false;
+            SpeechRecognitionEvent: false;
             speechSynthesis: false;
             SpeechSynthesis: false;
             SpeechSynthesisErrorEvent: false;

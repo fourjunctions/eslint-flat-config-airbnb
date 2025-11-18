@@ -7,6 +7,7 @@ import imports from './imports.js';
 import node from './node.js';
 import strict from './strict.js';
 import style from './style.js';
+import variables from './variables.js';
 
 const baseConfig = [
     bestPractices,
@@ -16,6 +17,7 @@ const baseConfig = [
     strict,
     style,
     imports,
+    variables,
     {
         languageOptions: {
             globals: {
