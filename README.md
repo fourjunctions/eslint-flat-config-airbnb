@@ -19,7 +19,7 @@ We export multiple ESLint configurations for your usage. Extend it in your eslin
 
 ### eslint-flat-config-airbnb
 
-Out default export contains all of our ESLint and React rules. It requires `eslint`.
+Our default export contains all of our ESLint and React rules. It requires `eslint`.
 
 ```
 // eslint.config.mjs
@@ -97,6 +97,34 @@ export default [
 ];
 ```
 
+#### importing sub-rules from base
+
+```
+// eslint.config.mjs
+import globals from 'globals';
+import { style } from 'eslint-flat-config-airbnb/base';
+import stylistic from '@stylistic/eslint-plugin';
+
+export default [
+    {
+        ignores: ['node_modules', 'build', 'dist'],
+    },
+    style,
+    {
+        languageOptions: {
+            globals: globals.node,
+        },
+        plugins: {
+            '@stylistic': stylistic,
+        },
+        rules: {
+            'no-underscore-dangle': ['error', { allow: ['_id', '__dirname', '__type'] }],
+            '@stylistic/template-curly-spacing': ['error', 'always'],
+        }
+    },
+];
+```
+
 ### react
 
 Our `react` export contains all React rules.
@@ -127,3 +155,42 @@ export default [
     },
 ];
 ```
+
+#### importing sub-rules from react
+
+```
+// eslint.config.mjs
+import globals from 'globals';
+import { reactCore } from 'eslint-flat-config-airbnb/react';
+import stylistic from '@stylistic/eslint-plugin';
+
+export default [
+    {
+        ignores: ['node_modules', 'build', 'dist'],
+    },
+    reactCore,
+    {
+        languageOptions: {
+            globals: globals.node,
+        },
+        plugins: {
+            '@stylistic': stylistic,
+        },
+        rules: {
+            'no-underscore-dangle': ['error', { allow: ['_id', '__dirname', '__type'] }],
+            '@stylistic/template-curly-spacing': ['error', 'always'],
+        }
+    },
+];
+```
+
+## Troubleshoot Guide
+
+**Q1:** Can you use flat config for projects using commonjs (i.e., using ```module.exports```)?<br>
+**Ans:** Yes. Change file format to ```.mjs``` and use ES6 import and export statements in ```eslint.config.mjs```.
+
+**Q2:** Getting warning: ```Warning: React version was set to "detect" in eslint-plugin-react settings, but the "react" package is not installed. Assuming latest React version for linting.```<br>
+**Ans:** If you are not using react package in your project, you can use ```base``` rules instead as described in [above](#base) section.
+
+**Q3:** Getting error: ```ReferenceError: stylistic is not defined``` or for any other eslint plugin instead.<br>
+**Ans:** It is likely because there are some rule(s) defined in ```rules``` object in ```eslint.config.mjs``` and its corresponding package is not imported separately in the file even though it is installed with ```eslint-flat-config-airbnb``` package.
