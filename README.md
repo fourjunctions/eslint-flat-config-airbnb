@@ -184,6 +184,58 @@ export default [
 ];
 ```
 
+#### Custom eslint.config.mjs used across nodejs repo's
+
+```
+import globals from 'globals';
+import { base } from 'eslint-flat-config-airbnb';
+import stylistic from '@stylistic/eslint-plugin';
+
+export default [
+    {
+        ignores: ['node_modules', 'build', 'dist'],
+    },
+    {
+        files: ['src/**/*.{js,mjs,cjs,ts}'],
+    },
+    ...base,
+    {
+        languageOptions: {
+            globals: globals.node,
+        },
+        plugins: {
+            '@stylistic': stylistic,
+        },
+        settings: {
+            'import/resolver': {
+                node: {
+                    extensions: ['.js', '.jsx', '.ts', '.tsx'],
+                },
+            },
+        },
+    },
+    {
+        rules: {
+            'import/no-extraneous-dependencies': ['error'],
+            'no-underscore-dangle': ['error', { allow: ['_id', '__dirname', '__type'] }],
+            '@stylistic/indent': ['error', 4],
+            '@stylistic/template-curly-spacing': ['error', 'always'],
+            '@stylistic/computed-property-spacing': ['error', 'always'],
+            'no-use-before-define': ['error', { functions: false }],
+            'prefer-const': 1,
+            '@stylistic/max-len': ['error', { code: 200 }],
+            complexity: ['error', { max: 15 }],
+        },
+    },
+    {
+        files: ['eslint.config.mjs'],
+        rules: {
+            'import/no-extraneous-dependencies': 'off',
+        },
+    },
+];
+```
+
 ## Troubleshoot Guide
 
 **Q1:** Can you use flat config for projects using commonjs (i.e., using ```module.exports```)?<br>
