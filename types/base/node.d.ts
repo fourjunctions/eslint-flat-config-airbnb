@@ -27,6 +27,7 @@ declare namespace node {
             DecompressionStream: false;
             DisposableStack: false;
             DOMException: false;
+            ErrorEvent: false;
             Event: false;
             EventTarget: false;
             exports: true;
@@ -35,6 +36,7 @@ declare namespace node {
             FormData: false;
             global: false;
             Headers: false;
+            localStorage: false;
             MessageChannel: false;
             MessageEvent: false;
             MessagePort: false;
@@ -60,9 +62,11 @@ declare namespace node {
             Request: false;
             require: false;
             Response: false;
+            sessionStorage: false;
             setImmediate: false;
             setInterval: false;
             setTimeout: false;
+            Storage: false;
             structuredClone: false;
             SubtleCrypto: false;
             SuppressedError: false;

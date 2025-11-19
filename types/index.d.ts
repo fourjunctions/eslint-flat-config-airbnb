@@ -430,7 +430,7 @@ declare const _default: ({
         };
     };
     plugins: {
-        import: import("eslint").ESLint.Plugin & {
+        import: import("@eslint/core", { with: { "resolution-mode": "require" } }).Plugin & {
             meta: {
                 name: string;
                 version: string;
@@ -579,6 +579,7 @@ declare const _default: ({
             DecompressionStream: false;
             DisposableStack: false;
             DOMException: false;
+            ErrorEvent: false;
             Event: false;
             EventTarget: false;
             exports: true;
@@ -587,6 +588,7 @@ declare const _default: ({
             FormData: false;
             global: false;
             Headers: false;
+            localStorage: false;
             MessageChannel: false;
             MessageEvent: false;
             MessagePort: false;
@@ -612,9 +614,11 @@ declare const _default: ({
             Request: false;
             require: false;
             Response: false;
+            sessionStorage: false;
             setImmediate: false;
             setInterval: false;
             setTimeout: false;
+            Storage: false;
             structuredClone: false;
             SubtleCrypto: false;
             SuppressedError: false;
@@ -635,7 +639,7 @@ declare const _default: ({
         };
     };
     plugins: {
-        n: import("eslint").ESLint.Plugin & {
+        n: import("@eslint/core", { with: { "resolution-mode": "require" } }).Plugin & {
             configs: import("eslint-plugin-n").Configs;
         };
     };
@@ -1260,6 +1264,7 @@ declare const _default: ({
             DeviceOrientationEvent: false;
             devicePixelRatio: false;
             DevicePosture: false;
+            DigitalCredential: false;
             dispatchEvent: false;
             DisposableStack: false;
             document: false;
@@ -1487,6 +1492,7 @@ declare const _default: ({
             IDBKeyRange: false;
             IDBObjectStore: false;
             IDBOpenDBRequest: false;
+            IDBRecord: false;
             IDBRequest: false;
             IDBTransaction: false;
             IDBVersionChangeEvent: false;
@@ -1512,6 +1518,7 @@ declare const _default: ({
             InputDeviceInfo: false;
             InputEvent: false;
             IntegrityViolationReportBody: false;
+            InterestEvent: false;
             IntersectionObserver: false;
             IntersectionObserverEntry: false;
             isSecureContext: false;
@@ -1601,6 +1608,7 @@ declare const _default: ({
             NavigationCurrentEntryChangeEvent: false;
             NavigationDestination: false;
             NavigationHistoryEntry: false;
+            NavigationPrecommitController: false;
             NavigationPreloadManager: false;
             NavigationTransition: false;
             navigator: false;
@@ -1931,6 +1939,7 @@ declare const _default: ({
             SpeechRecognition: false;
             SpeechRecognitionErrorEvent: false;
             SpeechRecognitionEvent: false;
+            SpeechRecognitionPhrase: false;
             speechSynthesis: false;
             SpeechSynthesis: false;
             SpeechSynthesisErrorEvent: false;

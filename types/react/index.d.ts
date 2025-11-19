@@ -1181,6 +1181,7 @@ declare const reactConfig: ({
             DeviceOrientationEvent: false;
             devicePixelRatio: false;
             DevicePosture: false;
+            DigitalCredential: false;
             dispatchEvent: false;
             DisposableStack: false;
             document: false;
@@ -1408,6 +1409,7 @@ declare const reactConfig: ({
             IDBKeyRange: false;
             IDBObjectStore: false;
             IDBOpenDBRequest: false;
+            IDBRecord: false;
             IDBRequest: false;
             IDBTransaction: false;
             IDBVersionChangeEvent: false;
@@ -1433,6 +1435,7 @@ declare const reactConfig: ({
             InputDeviceInfo: false;
             InputEvent: false;
             IntegrityViolationReportBody: false;
+            InterestEvent: false;
             IntersectionObserver: false;
             IntersectionObserverEntry: false;
             isSecureContext: false;
@@ -1522,6 +1525,7 @@ declare const reactConfig: ({
             NavigationCurrentEntryChangeEvent: false;
             NavigationDestination: false;
             NavigationHistoryEntry: false;
+            NavigationPrecommitController: false;
             NavigationPreloadManager: false;
             NavigationTransition: false;
             navigator: false;
@@ -1852,6 +1856,7 @@ declare const reactConfig: ({
             SpeechRecognition: false;
             SpeechRecognitionErrorEvent: false;
             SpeechRecognitionEvent: false;
+            SpeechRecognitionPhrase: false;
             speechSynthesis: false;
             SpeechSynthesis: false;
             SpeechSynthesisErrorEvent: false;

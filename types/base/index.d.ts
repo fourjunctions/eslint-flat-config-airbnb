@@ -431,7 +431,7 @@ declare const baseConfig: ({
         };
     };
     plugins: {
-        import: import("eslint").ESLint.Plugin & {
+        import: import("@eslint/core", { with: { "resolution-mode": "require" } }).Plugin & {
             meta: {
                 name: string;
                 version: string;
@@ -580,6 +580,7 @@ declare const baseConfig: ({
             DecompressionStream: false;
             DisposableStack: false;
             DOMException: false;
+            ErrorEvent: false;
             Event: false;
             EventTarget: false;
             exports: true;
@@ -588,6 +589,7 @@ declare const baseConfig: ({
             FormData: false;
             global: false;
             Headers: false;
+            localStorage: false;
             MessageChannel: false;
             MessageEvent: false;
             MessagePort: false;
@@ -613,9 +615,11 @@ declare const baseConfig: ({
             Request: false;
             require: false;
             Response: false;
+            sessionStorage: false;
             setImmediate: false;
             setInterval: false;
             setTimeout: false;
+            Storage: false;
             structuredClone: false;
             SubtleCrypto: false;
             SuppressedError: false;
@@ -636,7 +640,7 @@ declare const baseConfig: ({
         };
     };
     plugins: {
-        n: import("eslint").ESLint.Plugin & {
+        n: import("@eslint/core", { with: { "resolution-mode": "require" } }).Plugin & {
             configs: import("eslint-plugin-n").Configs;
         };
     };
@@ -1261,6 +1265,7 @@ declare const baseConfig: ({
             DeviceOrientationEvent: false;
             devicePixelRatio: false;
             DevicePosture: false;
+            DigitalCredential: false;
             dispatchEvent: false;
             DisposableStack: false;
             document: false;
@@ -1488,6 +1493,7 @@ declare const baseConfig: ({
             IDBKeyRange: false;
             IDBObjectStore: false;
             IDBOpenDBRequest: false;
+            IDBRecord: false;
             IDBRequest: false;
             IDBTransaction: false;
             IDBVersionChangeEvent: false;
@@ -1513,6 +1519,7 @@ declare const baseConfig: ({
             InputDeviceInfo: false;
             InputEvent: false;
             IntegrityViolationReportBody: false;
+            InterestEvent: false;
             IntersectionObserver: false;
             IntersectionObserverEntry: false;
             isSecureContext: false;
@@ -1602,6 +1609,7 @@ declare const baseConfig: ({
             NavigationCurrentEntryChangeEvent: false;
             NavigationDestination: false;
             NavigationHistoryEntry: false;
+            NavigationPrecommitController: false;
             NavigationPreloadManager: false;
             NavigationTransition: false;
             navigator: false;
@@ -1932,6 +1940,7 @@ declare const baseConfig: ({
             SpeechRecognition: false;
             SpeechRecognitionErrorEvent: false;
             SpeechRecognitionEvent: false;
+            SpeechRecognitionPhrase: false;
             speechSynthesis: false;
             SpeechSynthesis: false;
             SpeechSynthesisErrorEvent: false;
