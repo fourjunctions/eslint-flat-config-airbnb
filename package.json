@@ -62,6 +62,6 @@
     "typescript": "^5.9.2"
   },
   "peerDependencies": {
-    "eslint": "^9.0.0"
+    "eslint": ">=9.0.0"
   }
 }
